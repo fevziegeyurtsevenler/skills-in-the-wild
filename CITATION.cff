@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset or method, please cite it."
+title: "skills-in-the-wild: An Open Audit of Public AI Agent Extensions"
+authors:
+  - family-names: "Yurtsevenler"
+    given-names: "Fevzi Ege"
+    affiliation: "AltaySec"
+date-released: "2026-07-26"
+version: "1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/fevziegeyurtsevenler/skills-in-the-wild"
+keywords:
+  - AI security
+  - LLM security
+  - prompt injection
+  - agent skills
+  - MCP
+  - supply chain security
