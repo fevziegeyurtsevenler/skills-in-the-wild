@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="skills-in-the-wild" width="100%"></p>
+
 # skills-in-the-wild
 
 **An open, reproducible security audit of real AI agent extensions on GitHub.**
