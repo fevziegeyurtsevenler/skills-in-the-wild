@@ -1,0 +1,4 @@
+The datasets in data/ (manifest.jsonl, findings.jsonl, files.jsonl, summary.json)
+are released under Creative Commons Attribution 4.0 (CC-BY-4.0).
+The code in this repository (collect.py, scan.py, analyze.py) is released under
+Apache-2.0 (see LICENSE).

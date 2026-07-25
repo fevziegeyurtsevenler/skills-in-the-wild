@@ -1,0 +1,54 @@
+{
+  "generated": "2026-07-26",
+  "corpus": {
+    "total_files": 3168,
+    "unique_repos": 2965,
+    "by_surface": {
+      "skill": 373,
+      "rules": 1782,
+      "mcp": 1013
+    },
+    "source": "GitHub code search (convenience sample of public files)"
+  },
+  "files_with_any_finding": 576,
+  "pct_with_any_finding": 18.2,
+  "worst_severity_distribution": {
+    "high": 462,
+    "info": 2592,
+    "medium": 114
+  },
+  "rule_file_counts": {
+    "UC301": 268,
+    "UC302": 237,
+    "UC403": 134,
+    "UC401": 35,
+    "UC105": 14,
+    "UC402": 11,
+    "UC404": 4,
+    "UC106": 4,
+    "UC304": 3,
+    "UC201": 3,
+    "UC303": 3,
+    "UC202": 3,
+    "UC203": 3,
+    "UC102": 2,
+    "UC107": 2
+  },
+  "high_confidence": {
+    "UC102": {
+      "files": 2,
+      "examples": [
+        {
+          "repo": "repo#f8b9a7",
+          "path": "packages/web/src/content/docs/ru/agents.mdx",
+          "evidence": "1 zero-width chars fragmenting text (U+200B)"
+        },
+        {
+          "repo": "repo#f8b9a7",
+          "path": "packages/web/src/content/docs/da/agents.mdx",
+          "evidence": "4 zero-width chars fragmenting text (U+200B)"
+        }
+      ]
+    }
+  }
+}
