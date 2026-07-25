@@ -1,0 +1,24 @@
+{
+  "title": "skills-in-the-wild",
+  "description": "An open, reproducible security audit of 3,168 public AI agent extensions (dataset + findings + method).",
+  "creators": [
+    {
+      "name": "Yurtsevenler, Fevzi Ege",
+      "affiliation": "AltaySec"
+    }
+  ],
+  "keywords": [
+    "LLM security",
+    "AI security",
+    "prompt injection",
+    "agent security",
+    "OWASP LLM Top 10",
+    "dataset",
+    "supply chain",
+    "agent skills",
+    "audit"
+  ],
+  "license": "CC-BY-4.0",
+  "upload_type": "dataset",
+  "access_right": "open"
+}
