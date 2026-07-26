@@ -88,10 +88,20 @@ full honesty caveats.
   malicious; low-precision buckets are labelled as such.
 - **Static only.** Runtime-only / self-extracting payloads are out of scope.
 
+## Use the data
+
+```python
+from datasets import load_dataset
+ds = load_dataset("fevziegeyurtsevenler/skills-in-the-wild")
+```
+
 ## Related
 
 - [`uncloak`](https://github.com/fevziegeyurtsevenler/uncloak) — the scanner behind this audit.
+- [`hf-dataset-scan`](https://github.com/fevziegeyurtsevenler/hf-dataset-scan) — the same open-audit method applied to **training datasets** (17k-row study).
+- [`guardrail-arena`](https://github.com/fevziegeyurtsevenler/guardrail-arena) — two-axis EN+TR guardrail benchmark ([live board](https://fevziegeyurtsevenler.github.io/guardrail-arena/)).
 - [`awesome-agent-supply-chain-security`](https://github.com/fevziegeyurtsevenler/awesome-agent-supply-chain-security) — the wider field.
+- 🤗 [Hugging Face collection](https://huggingface.co/collections/fevziegeyurtsevenler/ai-and-llm-security-turkce-first-6a65d25ea9417230c3fc9474) · 🌐 [AltaySec](https://altaysec.com.tr) · [Açık Kaynak Lab](https://altaysec.com.tr/acik-kaynak)
 - Snyk *ToxicSkills* · OWASP Agentic Skills Top 10 · MITRE ATLAS — see the awesome list.
 
 <sub>Built as open research on multilingual-first LLM/agent security. Findings are a
