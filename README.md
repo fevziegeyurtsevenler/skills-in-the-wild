@@ -106,3 +106,21 @@ ds = load_dataset("fevziegeyurtsevenler/skills-in-the-wild")
 
 <sub>Built as open research on multilingual-first LLM/agent security. Findings are a
 point-in-time snapshot (2026-07-26). Corrections and PRs welcome.</sub>
+
+---
+
+## İlgili AltaySec Kaynakları
+
+- 📖 [Skill Poisoning: SKILL.md Tedarik Zinciri Saldırısı ve ClawHavoc](https://altaysec.com.tr/arastirmalar/skill-poisoning-skillmd-tedarik-zinciri) — konunun derinlemesine Türkçe analizi
+- 🌐 [AltaySec Araştırmalar](https://altaysec.com.tr/arastirmalar/) — Türkçe yapay zekâ güvenliği yazıları
+
+## Atıf
+
+```bibtex
+@software{altaysec_skills_in_the_wild_2026,
+  author = {{AltaySec}},
+  title  = {skills-in-the-wild},
+  year   = {2026},
+  url    = {https://github.com/fevziegeyurtsevenler/skills-in-the-wild}
+}
+```
