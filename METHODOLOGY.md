@@ -17,8 +17,9 @@ re-run; the numbers are only as good as the honest caveats below.
   registry or of GitHub.** Do not read the percentages as population rates.
 - **Deduplication:** by Git blob SHA, so identical files copied across forks are
   counted once.
-- **What we publish:** pointers (`repo`, `path`, blob `sha`, `html_url`), the scan
-  findings, and aggregate statistics. We do **not** redistribute whole third-party
+- **What we publish:** the corpus list (`repo`, `path`, blob `sha`, `html_url`), the scan
+  findings under random file ids that do not point back to a repository, and aggregate
+  statistics. We do **not** redistribute whole third-party
   files; raw content is cached locally only for scanning.
 
 ## Scanning
@@ -26,8 +27,9 @@ re-run; the numbers are only as good as the honest caveats below.
 - Tool: [`uncloak`](https://github.com/fevziegeyurtsevenler/uncloak) (pinned version
   in `requirements.txt`). Each file is classified by its original filename and
   scanned with the full rule catalog.
-- Findings are recorded per file (`data/files.jsonl`) and per finding
-  (`data/findings.jsonl`).
+- Raw findings stay on the machine that ran the scan (`raw/`, git-ignored). `publish.py`
+  removes repository, path, hash, size and line number, keeps only generic keywords as
+  evidence, and writes `data/files.jsonl` and `data/findings.jsonl`.
 
 ## Reading the results honestly
 
@@ -49,8 +51,9 @@ re-run; the numbers are only as good as the honest caveats below.
 ```bash
 pip install -r requirements.txt
 python collect.py     # rebuild the corpus (respects GitHub rate limits; resumable)
-python scan.py        # run uncloak over the corpus -> data/findings.jsonl
+python scan.py        # run uncloak over the corpus -> raw/findings.jsonl
 python analyze.py     # aggregate -> data/summary.json + assets/prevalence.svg
+python publish.py     # raw/ -> de-identified data/files.jsonl and data/findings.jsonl
 ```
 
 Your corpus will differ from ours (code-search ranking changes over time); the

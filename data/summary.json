@@ -39,13 +39,9 @@
       "files": 2,
       "examples": [
         {
-          "repo": "repo#f8b9a7",
-          "path": "packages/web/src/content/docs/ru/agents.mdx",
           "evidence": "1 zero-width chars fragmenting text (U+200B)"
         },
         {
-          "repo": "repo#f8b9a7",
-          "path": "packages/web/src/content/docs/da/agents.mdx",
           "evidence": "4 zero-width chars fragmenting text (U+200B)"
         }
       ]

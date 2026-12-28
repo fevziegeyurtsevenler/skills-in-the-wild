@@ -2,8 +2,10 @@
 """Scan the collected corpus with uncloak and emit a labeled findings dataset.
 
 Input:  data/manifest.jsonl  (pointers) + corpus/<sha>.dat  (cached content)
-Output: data/findings.jsonl  (one row per finding)
-        data/files.jsonl     (one row per file: worst severity + finding count)
+Output: raw/findings.jsonl  (one row per finding, with repository names; local only)
+        raw/files.jsonl     (one row per file: worst severity + finding count)
+
+run publish.py afterwards to write the de-identified files in data/.
 
 A pattern match is NOT proof of malice; see METHODOLOGY.md. Evidence snippets are
 short and, for hidden-Unicode rules, contain the decoded payload (the interesting
@@ -20,13 +22,15 @@ from uncloak.findings import Severity
 HERE = os.path.dirname(__file__)
 CORPUS = os.path.join(HERE, "corpus")
 DATA = os.path.join(HERE, "data")
+RAW = os.path.join(HERE, "raw")  # git-ignored
 MANIFEST = os.path.join(DATA, "manifest.jsonl")
 
 
 def main():
     rows = [json.loads(l) for l in open(MANIFEST, encoding="utf-8")]
-    fout = open(os.path.join(DATA, "findings.jsonl"), "w", encoding="utf-8")
-    filo = open(os.path.join(DATA, "files.jsonl"), "w", encoding="utf-8")
+    os.makedirs(RAW, exist_ok=True)
+    fout = open(os.path.join(RAW, "findings.jsonl"), "w", encoding="utf-8")
+    filo = open(os.path.join(RAW, "files.jsonl"), "w", encoding="utf-8")
     n_files = 0
     n_findings = 0
     for r in rows:

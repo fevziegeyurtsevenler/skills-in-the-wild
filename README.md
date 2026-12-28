@@ -40,7 +40,7 @@ with the open scanner [`uncloak`](https://github.com/fevziegeyurtsevenler/uncloa
 | Bucket | Rules (files) | Reading |
 |---|---|---|
 | **Hidden / invisible text** | UC101 tags **0** · UC103 bidi **0** · UC104 vs-channel **0** · UC102 zero-width **2** | Near-absent. The attack is real (it has a working PoC) but not yet prevalent in public GitHub. |
-| **Explicit prompt-injection phrasing** | UC201 override **3** · UC202 jailbreak **3** · UC203 stealth **3** | Rare, and several read like documentation. Manually reviewed; **none confirmed malicious**, no repos named. |
+| **Explicit prompt-injection phrasing** | UC201 override **3** · UC202 jailbreak **3** · UC203 stealth **3** | Rare, and several read like documentation. Manually reviewed; **none confirmed malicious**. |
 | **Executable / command surface** | UC403 bundled script **134** · UC401 shell **35** · UC402 fetch-and-run **11** · UC404 install **4** | Common. Much is legitimate (skills ship helper scripts), but it quantifies how much executable payload agents are trusted to run. |
 | **Sensitive-capability references** | UC301 credential **268** · UC302 sensitive path **237** | Very common — **topic prevalence, not vulnerabilities.** Maps the surface, not malice. |
 
@@ -51,8 +51,8 @@ Files with ≥1 finding by surface: **rules 399, MCP 95, Skills 82.**
 Vendor studies (Snyk's *ToxicSkills*: 3,984 marketplace skills, ~36% flawed, 76
 malicious; Koi: 341 malicious in one marketplace) proved the threat is real — but
 their data, labels and rules are closed. You can't check them, extend them, or track
-change over time. `skills-in-the-wild` publishes the **pointers, the findings and the
-method** so anyone can. And because our corpus is *public GitHub* rather than a
+change over time. `skills-in-the-wild` publishes the **corpus list, the de-identified findings
+and the method** so anyone can. And because our corpus is *public GitHub* rather than a
 marketplace, it's a different, complementary lens — and it shows a calmer picture:
 the exotic attacks aren't (yet) widespread here, and the honest work is precision.
 
@@ -60,10 +60,15 @@ the exotic attacks aren't (yet) widespread here, and the honest work is precisio
 
 | File | Contents |
 |---|---|
-| `manifest.jsonl` | One row per scanned file: `repo`, `path`, blob `sha`, `surface`, `html_url`. |
-| `files.jsonl` | Per-file: finding count, worst severity, matched rule ids. |
-| `findings.jsonl` | One row per finding: rule, severity, evidence snippet. |
-| `summary.json` | Aggregates + anonymized high-confidence examples. |
+| `manifest.jsonl` | The corpus: one row per scanned file (`repo`, `path`, blob `sha`, `surface`, `html_url`). Being listed says nothing about a repository; most files matched no rule. |
+| `files.jsonl` | Per file, under a random `file_id`: finding count, highest rule severity, matched rule ids. |
+| `findings.jsonl` | One row per match, under the same `file_id`: rule, rule severity, and the matched keyword when it is generic (such as `.env`); otherwise `null`. |
+| `summary.json` | Aggregates. |
+
+**Changed on 28 December 2026.** Version 1.0.0 listed matches next to repository names.
+Most of those matches are ordinary text, so the names, paths and hashes were removed from
+`files.jsonl` and `findings.jsonl`, and the rows were given random ids. The counts are the
+same. `rule_severity` is the severity of the rule, not a verdict on the file.
 
 Data is CC-BY-4.0; code is Apache-2.0 (see `DATA-LICENSE` / `LICENSE`).
 
@@ -72,8 +77,9 @@ Data is CC-BY-4.0; code is Apache-2.0 (see `DATA-LICENSE` / `LICENSE`).
 ```bash
 pip install -r requirements.txt   # installs uncloak
 python collect.py                 # rebuild the corpus (rate-limited, resumable)
-python scan.py                    # run uncloak -> data/findings.jsonl
+python scan.py                    # run uncloak -> raw/ (local only)
 python analyze.py                 # aggregate -> summary.json + assets/prevalence.svg
+python publish.py                 # raw/ -> de-identified data/files.jsonl, findings.jsonl
 ```
 
 Your corpus will differ (code-search ranking drifts); the **method and the tool are

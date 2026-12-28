@@ -44,8 +44,9 @@ counterpart over a different population — public GitHub rather than a marketpl
 - **Scanning.** Each file classified by filename and scanned with `uncloak` (22-rule
   catalog mapped to OWASP LLM Top 10 and MITRE ATLAS). Findings recorded per file and
   per finding.
-- **Ethics.** We publish pointers (repo/path/blob-sha), findings, and aggregates —
-  not wholesale copies of third-party files. No repository is labeled malicious.
+- **Ethics.** We publish the corpus list, findings under random ids that do not point to a
+  repository, and aggregates — not wholesale copies of third-party files. No repository is
+  labeled malicious.
 
 ## 3. Results
 

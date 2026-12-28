@@ -9,13 +9,13 @@ Honesty guardrails baked in:
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(__file__)
 DATA = os.path.join(HERE, "data")
+RAW = os.path.join(HERE, "raw")  # written by scan.py, git-ignored
 ASSETS = os.path.join(HERE, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 
@@ -31,10 +31,6 @@ RULE_TITLES = {
     "UC403": "Bundled script exec", "UC404": "Untrusted install", "UC501": "Lethal trifecta",
     "UC502": "Overbroad permissions",
 }
-
-
-def anon(repo: str) -> str:
-    return "repo#" + hashlib.sha256(repo.encode()).hexdigest()[:6]
 
 
 def svg_bar_chart(pairs, path, title):
@@ -65,8 +61,8 @@ def svg_bar_chart(pairs, path, title):
 
 
 def main():
-    files = [json.loads(l) for l in open(os.path.join(DATA, "files.jsonl"), encoding="utf-8")]
-    findings = [json.loads(l) for l in open(os.path.join(DATA, "findings.jsonl"), encoding="utf-8")]
+    files = [json.loads(l) for l in open(os.path.join(RAW, "files.jsonl"), encoding="utf-8")]
+    findings = [json.loads(l) for l in open(os.path.join(RAW, "findings.jsonl"), encoding="utf-8")]
 
     total = len(files)
     by_surface = dict(Counter(f["surface"] for f in files))
@@ -79,12 +75,11 @@ def main():
         rule_files[f["rule_id"]].add(f["sha"])
     rule_file_counts = {r: len(s) for r, s in rule_files.items()}
 
-    # high-confidence hits with anonymized examples
+    # high-confidence hits: evidence only, no repository or path
     hc = defaultdict(list)
     for f in findings:
         if f["rule_id"] in HIGH_CONF:
             hc[f["rule_id"]].append({
-                "repo": anon(f["repo"]), "path": f["path"],
                 "evidence": f["evidence"][:200],
             })
 

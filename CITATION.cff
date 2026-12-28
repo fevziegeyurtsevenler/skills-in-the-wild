@@ -5,8 +5,8 @@ authors:
   - family-names: "Yurtsevenler"
     given-names: "Fevzi Ege"
     affiliation: "AltaySec"
-date-released: "2026-07-26"
-version: "1.0.0"
+date-released: "2026-12-28"
+version: "1.1.0"
 license: "Apache-2.0"
 repository-code: "https://github.com/fevziegeyurtsevenler/skills-in-the-wild"
 keywords:
